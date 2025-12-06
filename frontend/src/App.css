@@ -1,0 +1,576 @@
+/* ---------- Global layout ---------- */
+
+
+:root {
+  --bg: #020617;
+  --bg-soft: #020617;
+  --card-bg: #020617;
+  --card-elevated: #020617;
+  --border-subtle: rgba(148, 163, 184, 0.18);
+  --text-main: #e5e7eb;
+  --text-muted: #9ca3af;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.15);
+  --danger: #dc2626;
+  --radius-lg: 1.25rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top left, #0f172a 0, #020617 45%, #000 100%);
+  color: var(--text-main);
+}
+
+/* ---------- App shell & top bar ---------- */
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 2.5rem;
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(15, 23, 42, 1);
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 20%, #22c55e, #2563eb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.logo-sub {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.topbar-nav {
+  display: flex;
+  gap: 1rem;
+  margin-left: 8rem;    /* adjusts how close it is to the logo */
+}
+
+
+.nav-link {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.nav-link:hover {
+  color: var(--text-main);
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.nav-link.active {
+  color: #f9fafb;
+  background: var(--accent-soft);
+  border: 1px solid rgba(96, 165, 250, 0.6);
+}
+
+.topbar-right .pill-button {
+  border-radius: 999px;
+  border: none;
+  padding: 0.45rem 1.1rem;
+  background: linear-gradient(135deg, #22c55e, #2563eb);
+  color: #0b1120;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.topbar-right .pill-button:hover {
+  filter: brightness(1.06);
+}
+
+/* ---------- Landing page ---------- */
+
+.landing-root {
+  flex: 1;
+  padding: 2.5rem 2rem 3rem;
+}
+
+.hero {
+  max-width: 1120px;
+  margin: 0 auto 2.5rem;
+  display: flex;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero-left {
+  flex: 3;
+}
+
+.hero-right {
+  flex: 2;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-kicker {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #a5b4fc;
+  margin-bottom: 0.75rem;
+}
+
+.hero h1 {
+  font-size: 2.4rem;
+  line-height: 1.15;
+  margin: 0 0 0.75rem;
+}
+
+.hero-sub {
+  margin: 0 0 1.5rem;
+  color: var(--text-muted);
+  max-width: 32rem;
+  font-size: 0.95rem;
+}
+
+.hero-cta-row {
+  display: flex;
+  gap: 0.85rem;
+  margin-bottom: 1.75rem;
+}
+
+.hero-cta-primary,
+.hero-cta-secondary {
+  border-radius: 999px;
+  padding: 0.7rem 1.4rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.hero-cta-primary {
+  border: none;
+  background: var(--accent);
+  color: #f9fafb;
+  box-shadow: 0 18px 35px rgba(37, 99, 235, 0.35);
+}
+
+.hero-cta-primary:hover {
+  filter: brightness(1.08);
+}
+
+.hero-cta-secondary {
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  background: transparent;
+  color: var(--text-main);
+}
+
+.hero-cta-secondary:hover {
+  background: rgba(15, 23, 42, 0.9);
+}
+
+.hero-metrics {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.metric {
+  padding: 0.75rem 1rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.18), rgba(15, 23, 42, 0.95));
+  min-width: 7rem;
+}
+
+.metric-value {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.metric-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* orbit graphic */
+
+.hero-orbit {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 20% 20%, #38bdf8, #1d4ed8 50%, #020617 80%);
+  box-shadow: 0 0 80px rgba(37, 99, 235, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-orbit-inner {
+  width: 150px;
+  height: 150px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 20%, #0f172a, #000);
+  border: 1px solid rgba(191, 219, 254, 0.35);
+}
+
+.hero-tag {
+  position: absolute;
+  bottom: -28px;
+  right: -32px;
+  width: 220px;
+  padding: 0.8rem 1rem;
+  border-radius: 0.9rem;
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(96, 165, 250, 0.5);
+  font-size: 0.78rem;
+}
+
+.hero-tag span {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.hero-tag p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* feature strip */
+
+.landing-strip {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.strip-card {
+  padding: 1rem 1.25rem;
+  border-radius: 1rem;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(51, 65, 85, 0.9);
+  font-size: 0.9rem;
+}
+
+.strip-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.98rem;
+}
+
+.strip-card p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* landing summary */
+
+.landing-summary {
+  max-width: 1120px;
+  margin: 2.5rem auto 0;
+}
+
+.landing-summary h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.9rem;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.85rem;
+}
+
+.summary-item {
+  padding: 0.8rem 1rem;
+  border-radius: 0.9rem;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(30, 64, 175, 0.5);
+}
+
+.summary-value {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.summary-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.summary-note {
+  margin-top: 0.6rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Dashboard ---------- */
+
+.app-main {
+  flex: 1;
+  padding: 2.25rem 2rem 3rem;
+}
+
+.card {
+  max-width: 1120px;
+  margin: 0 auto 1.75rem;
+  padding: 1.6rem 1.9rem;
+  border-radius: var(--radius-lg);
+  background: rgba(15, 23, 42, 0.98);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+}
+
+.card h2 {
+  margin: 0 0 0.9rem;
+  font-size: 1.1rem;
+}
+
+.hint {
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.upload-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.upload-form input[type="file"] {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.upload-form button {
+  border-radius: 999px;
+  padding: 0.55rem 1.3rem;
+  border: none;
+  background: var(--accent);
+  color: #f9fafb;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.upload-form button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.histogram-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.histogram-controls label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.histogram-controls input {
+  margin-left: 0.4rem;
+  width: 64px;
+  padding: 0.2rem 0.35rem;
+  border-radius: 0.4rem;
+  border: 1px solid rgba(75, 85, 99, 0.9);
+  background: #020617;
+  color: var(--text-main);
+  font-size: 0.8rem;
+}
+
+.histogram-controls button {
+  border-radius: 999px;
+  padding: 0.45rem 1.1rem;
+  border: 1px solid rgba(59, 130, 246, 0.7);
+  background: transparent;
+  color: #bfdbfe;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.histogram-controls button:hover {
+  background: rgba(30, 64, 175, 0.6);
+}
+
+.error-card {
+  border-color: rgba(248, 113, 113, 0.8);
+  background: rgba(24, 16, 16, 0.98);
+}
+
+.export-btn {
+  margin-top: 0.9rem;
+  border-radius: 999px;
+  padding: 0.55rem 1.3rem;
+  border: 1px solid rgba(96, 165, 250, 0.9);
+  background: transparent;
+  color: #bfdbfe;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.export-btn:hover {
+  background: rgba(15, 23, 42, 0.9);
+}
+
+.histogram-img {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(31, 41, 55, 0.9);
+  background: #020617;
+}
+
+/* ---------- Friendly table (results) ---------- */
+
+.table-wrapper {
+  overflow-x: auto;
+  margin-top: 0.75rem;
+}
+
+/* Your existing friendly-table styles, kept as-is but slightly tuned */
+
+.friendly-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.friendly-table th {
+  text-align: left;
+  padding: 0.6rem;
+  color: #9ca3af;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+  font-weight: 500;
+}
+
+.friendly-table td {
+  padding: 0.6rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.friendly-table tbody tr:hover {
+  background: rgba(15, 23, 42, 0.9);
+}
+
+.friendly-table .mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  font-size: 0.8rem;
+}
+
+/* Status badges */
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: white;
+}
+
+.badge-low {
+  background: #15803d; /* green */
+}
+
+.badge-medium {
+  background: #f59e0b; /* amber */
+  color: #1f2937;
+}
+
+.badge-high {
+  background: #dc2626; /* red */
+}
+
+/* Alert link */
+.alert-link {
+  color: #60a5fa;
+  text-decoration: underline;
+  font-size: 0.8rem;
+}
+.alert-link:hover {
+  color: #93c5fd;
+}
+
+/* ---------- Responsive tweaks ---------- */
+
+@media (max-width: 960px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-right {
+    align-self: center;
+  }
+
+  .landing-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .app-main,
+  .landing-root {
+    padding-inline: 1.2rem;
+  }
+
+  .topbar {
+    padding-inline: 1.2rem;
+  }
+}
